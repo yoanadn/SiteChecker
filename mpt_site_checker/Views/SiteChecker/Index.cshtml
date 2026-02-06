@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Проверка на сайт";
+}
+
+<div class="sc-wrap">
+    <div class="sc-card">
+        <div class="sc-card-header">
+            <div>
+                <h3 class="mb-1 sc-title">Проверка дали сайт работи</h3>
+                <div class="small sc-subtitle">Въведи URL и виж HTTP статус кода + значение.</div>
+            </div>
+        </div>
+
+        <div class="sc-card-body">
+            <form method="post" class="row g-2">
+                <div class="col-12 col-md-8">
+                    <input class="form-control sc-input"
+                           type="text"
+                           id="urlInput"
+                           name="url"
+                           placeholder="https://google.com"
+                           autocomplete="off" />
+                </div>
+                <div class="col-12 col-md-4 d-grid">
+                    <button class="btn btn-primary sc-btn" type="submit">Провери</button>
+                </div>
+            </form>
+
+            @if (ViewBag.Result != null)
+            {
+                <div class="mt-4 sc-result @ViewBag.ResultClass">
+                    <div class="fw-semibold">@ViewBag.ResultTitle</div>
+                    <div class="mt-1">@Html.Raw(ViewBag.Result)</div>
+                </div>
+            }
+
+            <div class="sc-testbox">
+                <div class="sc-testbox-title">Тестови URL адреси</div>
+                <div class="sc-testbox-links">
+                    <span class="sc-test-pill">https://httpbin.org/status/200</span>
+                    <span class="sc-test-pill">https://httpbin.org/status/302</span>
+                    <span class="sc-test-pill">https://httpbin.org/status/403</span>
+                    <span class="sc-test-pill">https://httpbin.org/status/404</span>
+                    <span class="sc-test-pill">https://httpbin.org/status/500</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
